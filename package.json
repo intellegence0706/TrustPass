@@ -7,7 +7,8 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "setup": "node scripts/download-models.js"
+    "setup": "node scripts/download-models.js",
+    "postinstall": "node scripts/download-models.js"
   },
   "dependencies": {
     "@supabase/supabase-js": "^2.44.0",
