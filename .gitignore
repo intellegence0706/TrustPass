@@ -1,0 +1,8 @@
+node_modules/
+.next/
+.env.local
+*.log
+
+# Model weights (populated by npm run setup — not committed)
+public/models/
+public/face-api.js

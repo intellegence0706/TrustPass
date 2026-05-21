@@ -1,0 +1,163 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  html { height: 100%; }
+
+  body {
+    @apply antialiased;
+    min-height: 100%;
+    color: #f1f5f9;
+
+    /* Dark base + two glow orbs + dot grid */
+    background-color: #020617;
+    background-image:
+      radial-gradient(ellipse 80% 60% at 10% 15%, rgba(13, 148, 136, 0.22) 0%, transparent 65%),
+      radial-gradient(ellipse 60% 70% at 90% 85%, rgba(20, 184, 166, 0.12) 0%, transparent 65%),
+      radial-gradient(circle at center, rgba(20, 184, 166, 0.08) 1.5px, transparent 1.5px);
+    background-size: 100% 100%, 100% 100%, 30px 30px;
+    position: relative;
+  }
+
+  /* Animated horizontal scan beam across full page */
+  body::after {
+    content: '';
+    position: fixed;
+    left: 0;
+    right: 0;
+    height: 200px;
+    background: linear-gradient(
+      to bottom,
+      transparent 0%,
+      rgba(20, 184, 166, 0.05) 30%,
+      rgba(20, 184, 166, 0.12) 50%,
+      rgba(20, 184, 166, 0.05) 70%,
+      transparent 100%
+    );
+    animation: scanline 9s ease-in-out infinite;
+    pointer-events: none;
+    z-index: 0;
+  }
+
+  @keyframes scanline {
+    0%   { top: -200px; opacity: 0; }
+    5%   { opacity: 1; }
+    95%  { opacity: 1; }
+    100% { top: 100vh; opacity: 0; }
+  }
+}
+
+@layer components {
+  /* Dark glassmorphism card */
+  .kyc-card {
+    background: rgba(8, 16, 38, 0.82);
+    backdrop-filter: blur(28px);
+    -webkit-backdrop-filter: blur(28px);
+    border-radius: 1.5rem;
+    border: 1px solid rgba(59, 130, 246, 0.2);
+    box-shadow:
+      0 0 0 1px rgba(59, 130, 246, 0.08),
+      0 32px 64px -16px rgba(0, 0, 0, 0.85),
+      0 0 140px rgba(59, 130, 246, 0.07);
+    color: #f1f5f9;
+    position: relative;
+    z-index: 10;
+  }
+
+  /* Glowing top-edge accent line — T4 teal brand */
+  .kyc-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 2.5rem;
+    right: 2.5rem;
+    height: 1px;
+    background: linear-gradient(
+      90deg,
+      transparent,
+      rgba(20, 184, 166, 0.8),
+      rgba(94, 234, 212, 0.8),
+      transparent
+    );
+    border-radius: 1px;
+  }
+
+  /* Inner section panels */
+  .kyc-panel {
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid rgba(255, 255, 255, 0.07);
+    border-radius: 0.875rem;
+  }
+
+  /* Blue gradient primary button */
+  .btn-primary {
+    background: linear-gradient(135deg, #2563eb 0%, #4f46e5 100%);
+    box-shadow: 0 0 28px rgba(59, 130, 246, 0.38);
+    color: #fff;
+    border: none;
+    position: relative;
+    overflow: hidden;
+  }
+  .btn-primary::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(135deg, #3b82f6 0%, #6366f1 100%);
+    opacity: 0;
+    transition: opacity 0.25s;
+  }
+  .btn-primary:hover:not(:disabled)::after { opacity: 1; }
+  .btn-primary:disabled {
+    background: rgba(255, 255, 255, 0.05);
+    box-shadow: none;
+    color: #475569;
+    cursor: not-allowed;
+    border: 1px solid rgba(255, 255, 255, 0.07);
+  }
+
+  /* Webcam scan beam (inside video container) */
+  @keyframes scan-video {
+    0%   { top: 0; }
+    100% { top: 100%; }
+  }
+  .scan-video-beam {
+    animation: scan-video 2.8s cubic-bezier(0.4, 0, 0.6, 1) infinite;
+  }
+
+  /* Webcam liveness pulse ring */
+  @keyframes pulse-ring {
+    0%   { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0.5); }
+    70%  { box-shadow: 0 0 0 10px rgba(59, 130, 246, 0); }
+    100% { box-shadow: 0 0 0 0 rgba(59, 130, 246, 0); }
+  }
+  .face-detected { animation: pulse-ring 1.5s cubic-bezier(0.215, 0.61, 0.355, 1) infinite; }
+
+  /* Blink dot confirmed glow */
+  @keyframes blink-confirmed {
+    0%, 100% { box-shadow: 0 0 8px rgba(59, 130, 246, 0.6); }
+    50%       { box-shadow: 0 0 20px rgba(59, 130, 246, 0.9); }
+  }
+  .blink-confirmed { animation: blink-confirmed 1.2s ease-in-out infinite; }
+
+  /* Spinner rings */
+  @keyframes spin-cw  { to { transform: rotate(360deg); } }
+  @keyframes spin-ccw { to { transform: rotate(-360deg); } }
+  .spin-cw  { animation: spin-cw  1.1s linear infinite; }
+  .spin-ccw { animation: spin-ccw 1.7s linear infinite; }
+
+  /* Confidence bar fill */
+  @keyframes bar-fill {
+    from { width: 0; }
+  }
+  .bar-fill { animation: bar-fill 0.9s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+
+  /* Decorative scanner rings */
+  @keyframes ring-spin     { to { transform: rotate(360deg); } }
+  @keyframes ring-spin-rev { to { transform: rotate(-360deg); } }
+  @keyframes ring-pulse    { 0%, 100% { opacity: 0.25; } 50% { opacity: 0.55; } }
+
+  .scanner-ring   { animation: ring-spin      14s linear infinite; }
+  .scanner-ring-2 { animation: ring-spin-rev  22s linear infinite; }
+  .scanner-pulse  { animation: ring-pulse       4s ease-in-out infinite; }
+}
